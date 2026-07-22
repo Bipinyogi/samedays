@@ -66,7 +66,7 @@ Show only:
 - coverage index label (e.g. `12 · COVERAGE`);
 - city name (H3);
 - description paragraph;
-- primary CTA: `Quote from {city}` → homepage quote anchor (`#quote` or existing quote section id);
+- primary CTA: `Quote from {city}` → scrolls/focuses the existing homepage quote form in the hero (add a stable `id="quote"` on the quote form wrapper if missing);
 - secondary text link: `Same day {city} →` → `href` location URL.
 
 Do **not** show:
