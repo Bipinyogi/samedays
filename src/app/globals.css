@@ -1,26 +1,163 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-white font-body text-navy antialiased;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded bg-orange px-6 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-orange-dark;
+  }
+
+  .btn-outline-white {
+    @apply inline-flex items-center justify-center gap-2 rounded border-2 border-white px-6 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-navy;
+  }
+
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded border-2 border-navy px-6 py-3 font-display text-sm font-bold uppercase tracking-wide text-navy transition-colors hover:bg-navy hover:text-white;
+  }
+
+  .section-eyebrow {
+    @apply font-display text-sm font-bold uppercase tracking-widest text-orange;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .js-coverage-ready .coverage-ssr-list {
+    @apply sr-only;
+  }
+}
+
+@layer components {
+  /*
+   * Isolate Leaflet's high pane z-indexes (400–700) so the map cannot paint
+   * above the fixed site header (z-50) or neighbouring sections while scrolling.
+   */
+  .coverage-map {
+    isolation: isolate;
+    z-index: 0;
+  }
+
+  .coverage-map .leaflet-container {
+    height: 100%;
+    width: 100%;
+    z-index: 0;
+    background: #e8eef5;
+    font-family: var(--font-body), sans-serif;
+  }
+
+  .coverage-map .leaflet-pane,
+  .coverage-map .leaflet-control,
+  .coverage-map .leaflet-top,
+  .coverage-map .leaflet-bottom {
+    z-index: auto !important;
+  }
+
+  .coverage-map .leaflet-map-pane {
+    z-index: 1 !important;
+  }
+
+  .coverage-map .leaflet-tile-pane {
+    z-index: 1 !important;
+  }
+
+  .coverage-map .leaflet-overlay-pane {
+    z-index: 2 !important;
+  }
+
+  .coverage-map .leaflet-shadow-pane {
+    z-index: 3 !important;
+  }
+
+  .coverage-map .leaflet-marker-pane {
+    z-index: 4 !important;
+  }
+
+  .coverage-map .leaflet-tooltip-pane {
+    z-index: 5 !important;
+  }
+
+  .coverage-map .leaflet-popup-pane {
+    z-index: 6 !important;
+  }
+
+  .coverage-map .leaflet-control-attribution {
+    background: rgba(255, 255, 255, 0.85);
+    color: rgba(12, 18, 37, 0.65);
+  }
+
+  .coverage-map .leaflet-control-attribution a {
+    color: rgba(12, 18, 37, 0.85);
+  }
+
+  .coverage-map .coverage-marker {
+    position: relative;
+    display: block;
+    border-radius: 9999px;
+    background-color: #ff3e13;
+    box-shadow: 0 0 0 2px #ffffff;
+  }
+
+  .coverage-map .coverage-marker--selected {
+    background-color: #ff3e13;
+    box-shadow:
+      0 0 0 3px #ffffff,
+      0 0 0 8px rgba(255, 62, 19, 0.35);
+  }
+
+  .coverage-map .coverage-marker--pulse::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 9999px;
+    background-color: rgba(255, 62, 19, 0.45);
+    animation: coverage-marker-pulse 1.8s ease-out infinite;
+  }
+
+  .coverage-map .coverage-marker__label {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 6px);
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: #0c1225;
+    color: #ffffff;
+    font-family: var(--font-display), sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  @keyframes coverage-marker-pulse {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .coverage-map .coverage-marker--pulse::after {
+      animation: none;
+      display: none;
+    }
+  }
 }
